@@ -1,10 +1,20 @@
-# app.py - Versión base (main)
+# app.py - Versión con validación
 def leer_ventas():
     return [120.0, 50.5, 300.0, 89.9, 40.0]
 
 def validar_montos(montos):
-    """TODO: validar montos >= 0"""
-    return montos
+    validados = []
+    for i, m in enumerate(montos):
+        try:
+            valor = float(m)
+            if valor < 0:
+                print(f"[AVISO] Monto negativo en posición {i}: {m} -> 0")
+                valor = 0.0
+            validados.append(valor)
+        except Exception:
+            print(f"[AVISO] Monto inválido en posición {i}: {m} -> 0")
+            validados.append(0.0)
+    return validados
 
 def generar_reporte(montos):
     """TODO: total, cantidad, promedio, max, min"""
